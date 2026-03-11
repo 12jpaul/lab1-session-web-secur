@@ -1,30 +1,14 @@
 from django.http import JsonResponse
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from core.models import Testing
-from .serializers import TestingSerializer
-
-def health_check(request):
-    """
-    Returns a simple health check response.
-    """
-    return JsonResponse({'status': 'ok'})
+from core.serializers import TestingSerializer
 
 def testing_view(request):
-    """
-    List all testing records from the database.
-    """
-
-    records = Testing.objects.all()
-    serializer = TestingSerializer(records, many=True)
+    testing_objects = Testing.objects.all()
+    serializer = TestingSerializer(testing_objects, many=True)
     return JsonResponse(serializer.data, safe=False)
 
 def testing_detail_view(request, id):
-    """
-    Retrieve a single testing record by its id, handling 'Not Found' errors.
-    """
-    try:
-        record = Testing.objects.get(pk=id)
-        serializer = TestingSerializer(record)
-        return JsonResponse(serializer.data)
-    except Testing.DoesNotExist:
-        return JsonResponse({'error': 'Record not found'}, status=404)
+    testing_object = get_object_or_404(Testing, id=id)
+    serializer = TestingSerializer(testing_object)
+    return JsonResponse(serializer.data)
