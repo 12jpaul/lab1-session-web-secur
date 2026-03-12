@@ -2,6 +2,8 @@ from django.http import JsonResponse
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
+from rest_framework.authentication import BasicAuthentication
+from rest_framework.permissions import IsAuthenticated
 from core.models import Testing, Transaction, Budget, Category
 from core.serializers import TestingSerializer, TransactionSerializer, BudgetSerializer, CategorySerializer
 
@@ -11,6 +13,9 @@ def testing_view(request):
     return JsonResponse(serializer.data, safe=False)
 
 class TransactionListView(APIView):
+    authentication_classes = [BasicAuthentication]
+    permission_classes = [IsAuthenticated]
+
     def get(self, request):
         transactions = Transaction.objects.all()
         serializer = TransactionSerializer(transactions, many=True)
@@ -24,6 +29,9 @@ class TransactionListView(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 class TransactionDetailView(APIView):
+    authentication_classes = [BasicAuthentication]
+    permission_classes = [IsAuthenticated]
+
     def get_object(self, id):
         try:
             return Transaction.objects.get(id=id)
@@ -55,6 +63,9 @@ class TransactionDetailView(APIView):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 class BudgetListView(APIView):
+    authentication_classes = [BasicAuthentication]
+    permission_classes = [IsAuthenticated]
+
     def get(self, request):
         budgets = Budget.objects.all()
         serializer = BudgetSerializer(budgets, many=True)
@@ -68,6 +79,9 @@ class BudgetListView(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 class BudgetDetailView(APIView):
+    authentication_classes = [BasicAuthentication]
+    permission_classes = [IsAuthenticated]
+
     def get_object(self, id):
         try:
             return Budget.objects.get(id=id)
@@ -99,6 +113,9 @@ class BudgetDetailView(APIView):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 class CategoryListView(APIView):
+    authentication_classes = [BasicAuthentication]
+    permission_classes = [IsAuthenticated]
+
     def get(self, request):
         categories = Category.objects.all()
         serializer = CategorySerializer(categories, many=True)
@@ -112,6 +129,9 @@ class CategoryListView(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 class CategoryDetailView(APIView):
+    authentication_classes = [BasicAuthentication]
+    permission_classes = [IsAuthenticated]
+
     def get_object(self, id):
         try:
             return Category.objects.get(id=id)

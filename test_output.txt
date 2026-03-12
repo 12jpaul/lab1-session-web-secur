@@ -1,0 +1,7 @@
+Created test user: testuser_verify_final
+Status Code (Unauthorized): 401
+PASS: Unauthorized access blocked.
+Status Code (Authorized): 200
+PASS: Authorized access permitted.
+Deleted test user: testuser_verify_final
+VERIFICATION_COMPLETE
